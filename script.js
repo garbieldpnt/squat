@@ -43,15 +43,16 @@ function verifierPari(choixDeLami) {
         textePrincipal.innerHTML = "Perdu...";
         zoneTexte.style.backgroundColor = "#fe3535"; 
     }
+
+    // Le compte à rebours de 10 secondes
+    setTimeout(function() {
+        window.location.reload();
+    }, 10000);
 }
 
 btnOui.addEventListener('click', function() { verifierPari(true); });
 btnNon.addEventListener('click', function() { verifierPari(false); });
 
-setTimeout(function() {
-        window.location.reload();
-    }, 10000);
-}
 
 // --- 4. L'ACCÈS SECRET (ADMIN) AVEC SAUVEGARDE EN LIGNE ---
 let compteClics = 0;
