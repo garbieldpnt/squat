@@ -1,0 +1,71 @@
+/* On réinitialise les marges pour que ça prenne tout l'écran */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Empêche de scroller */
+}
+
+/* La zone bleue du haut */
+#zone-texte {
+    background-color: #2d3092; 
+    color: white;
+    flex: 2; 
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 10%;
+    transition: background-color 0.5s ease; 
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* On s'assure que le bouton secret ne ressemble pas à un bouton */
+#bouton-secret {
+    cursor: default; /* Garde la flèche de souris normale sur PC */
+    user-select: none; /* Empêche de surligner le texte par erreur en tapotant */
+}
+
+/* La zone des boutons en bas */
+#zone-boutons {
+    flex: 1; 
+    display: flex;
+    width: 100%;
+}
+
+/* Style commun aux deux boutons */
+.bouton-vote {
+    flex: 1;
+    border: none;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.bouton-vote:active {
+    opacity: 0.7; 
+}
+
+#btn-oui {
+    background-color: #0bd160;
+    color: black;
+}
+
+#btn-non {
+    background-color: #fe3535;
+    color: black;
+}
+
+/* S'adapte sur les petits écrans de téléphone */
+@media (max-width: 600px) {
+    h1 { font-size: 2.5rem; }
+    .bouton-vote { font-size: 2rem; }
+}
