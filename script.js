@@ -35,12 +35,25 @@ lireReponseEnLigne();
 function verifierPari(choixDeLami) {
     zoneBoutons.style.display = 'none';
 
-    if (choixDeLami === jeSuisSurPlace) {
-        textePrincipal.innerHTML = "Gagné !<br>Évidemment que j'y suis.";
-        zoneTexte.style.backgroundColor = "#0bd160"; 
-    } else {
-        textePrincipal.innerHTML = "Perdu...<br>Pour une fois, je n'y suis pas !";
-        zoneTexte.style.backgroundColor = "#fe3535"; 
+    // Scénario 1 : Ils disent OUI, et tu y es
+    if (choixDeLami === true && jeSuisSurPlace === true) {
+        textePrincipal.innerHTML = "Gagné !<br>Évidemment qu'on y est.";
+        zoneTexte.style.backgroundColor = "#0bd160"; // Vert
+    } 
+    // Scénario 2 : Ils disent OUI, mais tu n'y es pas
+    else if (choixDeLami === true && jeSuisSurPlace === false) {
+        textePrincipal.innerHTML = "Perdu...<br>Pour une fois, on n'y est pas !";
+        zoneTexte.style.backgroundColor = "#fe3535"; // Rouge
+    } 
+    // Scénario 3 : Ils disent NON, mais tu y es
+    else if (choixDeLami === false && jeSuisSurPlace === true) {
+        textePrincipal.innerHTML = "Perdu...<br>Bien sûr que si !";
+        zoneTexte.style.backgroundColor = "#fe3535"; // Rouge
+    } 
+    // Scénario 4 : Ils disent NON, et tu n'y es pas
+    else if (choixDeLami === false && jeSuisSurPlace === false) {
+        textePrincipal.innerHTML = "Gagné !<br>Miracle, non.";
+        zoneTexte.style.backgroundColor = "#0bd160"; // Vert
     }
 
     // Le compte à rebours de 10 secondes
