@@ -59,7 +59,7 @@ function verifierPari(choixDeLami) {
     // Le compte à rebours de 10 secondes
     setTimeout(function() {
         window.location.reload();
-    }, 10000);
+    }, 5000);
 }
 
 btnOui.addEventListener('click', function() { verifierPari(true); });
